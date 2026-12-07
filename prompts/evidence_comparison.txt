@@ -1,1 +1,10 @@
-Compare the two abstracts before choosing a conflict type. Identify each paper's finding on the shared question. Check whether their methods, metrics, datasets, or evaluation conditions differ. Determine whether the later paper re-tests an earlier finding, and distinguish a change in effect size from a reversal. Use this comparison to explain the main disagreement and qualify what the abstracts establish.
+What exactly did the second study test about the first study's claim? Use that relationship to choose the conflict type. Write the conflicting claim as a testable statement with the scope supported by the abstracts.
+
+Build the explanation in evidence order. Give A's finding and the conditions under which it held. Give B's finding and what B repeated or changed. If B reports an initial repetition and a later reanalysis, give a separate clause for each, with its own result. Keep any reported numbers attached to the system, comparison and stage they describe.
+
+Choose the label using these distinctions:
+- If B retests an earlier empirical finding and recovers only part of it, or finds that the reported performance fails to hold in a new evaluation, choose replication_failure. Explain what held up and what failed wherever the text says.
+- If the disagreement turns on how the same observations were measured or analyzed, choose methodological_disagreement. If comparable studies support the same finding and principally differ on its magnitude, choose effect_size_disagreement.
+- Use contradictory_results only if the findings cannot both be true under comparable conditions. Consider definition_scope_mismatch if the papers address materially different populations, conditions or definitions, and outdated_information if a change over time explains the discrepancy.
+
+Before returning the JSON, check that your label follows from your explanation. If both findings could hold under their respective conditions, explain that distinction. Where an abstract reports a result for a group of methods, preserve that scope and identify any missing evidence needed to connect it to a particular method.

@@ -1,7 +1,8 @@
-"""Run both prompting strategies on the three fixed abstract pairs."""
+"""Compare prompting strategies on the three fixed abstract pairs."""
 import argparse
 import json
 import os
+import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -39,13 +40,30 @@ def generate(api_key, model, prompt):
     request = Request(
         "https://api.groq.com/openai/v1/chat/completions",
         data=json.dumps(payload).encode(),
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "curl/8.7.1",
+        },
     )
-    try:
-        with urlopen(request, timeout=90) as response:
-            choice = json.load(response)["choices"][0]
-    except HTTPError as error:
-        raise ValueError(f"Groq returned HTTP {error.code} ({error.reason})") from None
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=90) as response:
+                choice = json.load(response)["choices"][0]
+            break
+        except HTTPError as error:
+            if error.code == 429 and attempt < 2:
+                try:
+                    delay = float(error.headers.get("Retry-After", "60"))
+                except ValueError:
+                    delay = 60
+                if 0 <= delay <= 60:
+                    error.close()
+                    print(f"Groq rate limit reached. Retrying in {delay:g}s.", flush=True)
+                    time.sleep(delay)
+                    continue
+            detail = error.read().decode("utf-8", errors="replace").strip()
+            raise ValueError(f"Groq returned HTTP {error.code} ({error.reason}): {detail}") from None
     if choice["finish_reason"] != "stop":
         raise ValueError(f"Groq stopped generation with {choice['finish_reason']!r}")
     content = choice["message"]["content"]
@@ -66,7 +84,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="openai/gpt-oss-20b", help="Groq model supporting strict JSON schema")
     parser.add_argument("--output", type=Path, default=ROOT / "results.json")
+    parser.add_argument("--strategy", choices=STRATEGIES,
+                        help="run one strategy (default: both report strategies)")
     args = parser.parse_args()
+    strategies = (args.strategy,) if args.strategy else STRATEGIES
     api_key = os.environ.get("GROQ_API_KEY", "").strip()
     if not api_key:
         parser.error("set the GROQ_API_KEY environment variable")
@@ -78,7 +99,7 @@ def main():
         paper_a = (pair / "abstract_a.txt").read_text(encoding="utf-8").strip()
         paper_b = (pair / "abstract_b.txt").read_text(encoding="utf-8").strip()
         inputs = f"Paper A abstract:\n{paper_a}\n\nPaper B abstract:\n{paper_b}"
-        for strategy in STRATEGIES:
+        for strategy in strategies:
             instruction = (ROOT / "prompts" / f"{strategy}.txt").read_text(
                 encoding="utf-8"
             ).strip()

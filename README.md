@@ -1,22 +1,18 @@
 # Detecting scientific conflicts with prompting
 
-Assignment 1 for Engineering with Generative AI (Winter Semester 2026/27). The experiment compares direct prompting with a structured evidence-comparison prompt on three paper pairs.
-
-## Local inputs
-
-Copy your local assignment's `data/` directory into the checkout. The runner expects three directories named `data/pair1`, `data/pair2`, and `data/pair3`, each with `abstract_a.txt`, `abstract_b.txt`, and a `gold.json` containing the pair ID.
+This experiment compares the two strategies in the Assignment 1 report. The direct prompt asks for the main disagreement. The revised evidence-comparison prompt asks what each study tested, whether its results held under retesting, and which conflict category fits the evidence. Both use the same abstracts and the same JSON instructions in `prompts/shared.txt`.
 
 ## Run the experiment
 
-Use Python 3 and a [Groq API key](https://console.groq.com/keys). From the repository root, create a local `.env` with `GROQ_API_KEY=your_key_here`, then run:
+Use Python 3 and a [Groq API key](https://console.groq.com/keys). Copy the assignment’s local `data/` folder into the checkout. Each of `data/pair1/`, `data/pair2/`, and `data/pair3/` must contain `abstract_a.txt`, `abstract_b.txt`, and a `gold.json` with a `pair_id`. Only the two abstracts are included as paper evidence in the prompts.
+
+Create a local `.env` containing `GROQ_API_KEY=your_key_here`. From the repository root, run:
 
 ```sh
 set -a
 . ./.env
 set +a
-python3 run.py
+python3 run.py --output reproduced.json
 ```
 
-The script uses Python's standard library. It sends the six requests to Groq with `openai/gpt-oss-20b`, temperature 0, seed 42, and [strict structured output](https://console.groq.com/docs/structured-outputs). Use `--model` to select another Groq model that supports strict structured output, or `--output reproduced.json` to keep an existing results file. Backend or model updates can affect predictions.
-
-`results.json` contains one prediction per pair and strategy, each with a claim, conflict category, and explanation. Both strategies use identical A/B abstracts, output instructions, and generation settings. The prompt texts are in `prompts/`. Each pair's `data/pair*/gold.json` gives bibliographic details, source links, and reference evidence. The two adjacent text files are the abstracts supplied to the model. The gold judgments and evidence are used only for evaluation.
+The runner makes six Groq requests using `openai/gpt-oss-20b`, temperature 0, and seed 42. Each result includes the pair ID, strategy, disputed claim, conflict category, and explanation. The default output path is `results.json`. The command above writes to a separate file so you can compare a fresh run with the recorded predictions. Wording and classifications can vary between runs.
