@@ -2,9 +2,15 @@
 
 This experiment compares the two strategies in the Assignment 1 report. The direct prompt asks for the main disagreement. The revised evidence-comparison prompt asks what each study tested, whether its results held under retesting, and which conflict category fits the evidence. Both use the same abstracts and the same JSON instructions in `prompts/shared.txt`.
 
+## Prerequisites
+
+- **Python 3** (tested with Python 3.13.2). Check with `python3 --version`. If the command is missing, install [Python 3](https://www.python.org/downloads/) and reopen your terminal.
+- **An internet connection and a Groq API key** for live predictions. Groq hosts the model. Python’s built-in `urllib.request` sends the requests and `json` reads the responses. Installing Python supplies all the libraries the runner uses, so you can skip `pip install`.
+- **Git** for the clone command below. You can also use GitHub’s **Code → Download ZIP**, extract the archive, and open the extracted folder.
+
 ## Run the experiment
 
-These steps use Terminal on macOS or Linux. You need Python 3 and a Groq API key. The runner uses the Python standard library.
+These terminal commands are for macOS or Linux.
 
 ### 1. Open the project
 
