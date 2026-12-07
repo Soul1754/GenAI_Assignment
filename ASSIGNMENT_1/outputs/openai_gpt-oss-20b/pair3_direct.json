@@ -1,0 +1,8 @@
+{
+  "pair_id": "Gaikwad-pair3",
+  "strategy": "direct",
+  "model": "openai/gpt-oss-20b",
+  "conflicting_claim": "Paper A asserts that emergent abilities are inherent to large language models, whereas Paper B contends they arise from metric selection rather than true scaling effects.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A reports that scaling language models leads to unpredictable, emergent abilities that cannot be predicted by extrapolating smaller models, implying a fundamental change in capability with size. Paper B challenges this by showing that the apparent emergence can be produced or eliminated by choosing nonlinear or discontinuous metrics, and that linear metrics yield smooth, predictable performance curves. Thus, the two papers differ in whether emergent abilities reflect genuine scaling phenomena or are artifacts of measurement methodology."
+}

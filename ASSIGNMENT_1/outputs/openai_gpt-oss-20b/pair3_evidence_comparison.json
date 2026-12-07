@@ -1,0 +1,8 @@
+{
+  "pair_id": "Gaikwad-pair3",
+  "strategy": "evidence_comparison",
+  "model": "openai/gpt-oss-20b",
+  "conflicting_claim": "Large language models exhibit emergent abilities that appear abruptly at certain scales.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A reports that scaling up language models leads to unpredictable emergent abilities that cannot be predicted by extrapolating smaller models. Paper B tests the same tasks with the InstructGPT/GPT‑3 family and shows that the apparent emergence disappears when different metrics or better statistics are used, attributing the effect to metric choice rather than a fundamental change in model behavior."
+}

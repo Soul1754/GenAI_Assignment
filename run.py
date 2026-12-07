@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -80,12 +81,27 @@ def generate(api_key, model, prompt):
     return answer
 
 
+def write_pair_outputs(directory, model, pair_names, results):
+    model_dir = re.sub(r"[^a-zA-Z0-9._-]", "_", model).strip(".") or "model"
+    folder = directory / model_dir
+    folder.mkdir(parents=True, exist_ok=True)
+    for result in results:
+        pair = pair_names[result["pair_id"]]
+        strategy = result["strategy"]
+        output = folder / f"{pair}_{strategy}.json"
+        record = {"pair_id": result["pair_id"], "strategy": strategy, "model": model,
+                  **result["prediction"]}
+        output.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n",
+                          encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="openai/gpt-oss-20b", help="Groq model supporting strict JSON schema")
     parser.add_argument("--output", type=Path, default=ROOT / "results.json")
     parser.add_argument("--strategy", choices=STRATEGIES,
                         help="run one strategy (default: both report strategies)")
+    parser.add_argument("--outputs-dir", type=Path, help="also save one JSON per model, pair and strategy")
     args = parser.parse_args()
     strategies = (args.strategy,) if args.strategy else STRATEGIES
     api_key = os.environ.get("GROQ_API_KEY", "").strip()
@@ -93,9 +109,11 @@ def main():
         parser.error("set the GROQ_API_KEY environment variable")
     shared = (ROOT / "prompts/shared.txt").read_text(encoding="utf-8").strip()
     results = []
+    pair_names = {}
     for number in range(1, 4):
         pair = ROOT / "data" / f"pair{number}"
         pair_id = json.loads((pair / "gold.json").read_text(encoding="utf-8"))["pair_id"]
+        pair_names[pair_id] = pair.name
         paper_a = (pair / "abstract_a.txt").read_text(encoding="utf-8").strip()
         paper_b = (pair / "abstract_b.txt").read_text(encoding="utf-8").strip()
         inputs = f"Paper A abstract:\n{paper_a}\n\nPaper B abstract:\n{paper_b}"
@@ -120,6 +138,8 @@ def main():
         + "\n",
         encoding="utf-8",
     )
+    if args.outputs_dir is not None:
+        write_pair_outputs(args.outputs_dir, args.model, pair_names, results)
     print(f"Wrote {len(results)} predictions to {args.output}")
 
 

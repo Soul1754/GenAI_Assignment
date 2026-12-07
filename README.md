@@ -16,3 +16,9 @@ python3 run.py --output reproduced.json
 ```
 
 The runner makes six Groq requests using `openai/gpt-oss-20b`, temperature 0, and seed 42. Each result includes the pair ID, strategy, disputed claim, conflict category, and explanation. The default output path is `results.json`. The command above writes to a separate file so you can compare a fresh run with the recorded predictions. Wording and classifications can vary between runs.
+
+## Results used in the report
+
+Under `ASSIGNMENT_1/`, `outputs/openai_gpt-oss-20b/` holds one prediction per paper pair and strategy. For example, `pair1_direct.json` contains the direct answer for the first pair. In `results/openai_gpt-oss-20b/`, `results.md` compares the six answers and `scores.csv` records the gold labels, predicted labels, claim agreement, and explanation scores.
+
+To create the same per-prediction layout for a fresh run in a separate directory, run `python3 run.py --output reproduced.json --outputs-dir reproduced/outputs`. Grade the new answers before comparing scores.

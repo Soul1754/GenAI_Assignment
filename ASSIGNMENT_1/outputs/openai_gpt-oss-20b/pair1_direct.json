@@ -1,0 +1,8 @@
+{
+  "pair_id": "Gaikwad-pair1",
+  "strategy": "direct",
+  "model": "openai/gpt-oss-20b",
+  "conflicting_claim": "Whether programming language features such as static versus dynamic typing significantly influence software quality.",
+  "conflict_type": "effect_size_disagreement",
+  "explanation": "Paper A reports that language design has a modest but statistically significant effect on software quality, with strong typing and functional languages performing better than weak typing and procedural languages. Paper B, a reproduction study, finds that only four languages show a statistically significant association with defects and that the effect sizes are exceedingly small, casting doubt on the magnitude of the effect reported by Paper A. The two studies therefore disagree on the strength and practical importance of the relationship between language features and software quality."
+}

@@ -1,0 +1,7 @@
+pair,strategy,gold_type,pred_type,type_match,claim_agreement,explanation_score
+pair1,direct,replication_failure,effect_size_disagreement,no,yes,3
+pair1,evidence_comparison,replication_failure,replication_failure,yes,yes,3
+pair2,direct,replication_failure,contradictory_results,no,partial,3
+pair2,evidence_comparison,replication_failure,replication_failure,yes,partial,4
+pair3,direct,methodological_disagreement,methodological_disagreement,yes,yes,4
+pair3,evidence_comparison,methodological_disagreement,methodological_disagreement,yes,yes,4

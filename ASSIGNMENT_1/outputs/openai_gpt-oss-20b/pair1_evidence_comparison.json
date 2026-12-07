@@ -1,0 +1,8 @@
+{
+  "pair_id": "Gaikwad-pair1",
+  "strategy": "evidence_comparison",
+  "model": "openai/gpt-oss-20b",
+  "conflicting_claim": "Programming language design has a modest, statistically significant effect on software quality, with strong typing and functional languages improving quality.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A reports that, in a large GitHub dataset, language design has a modest but statistically significant effect on software quality, with strong typing and functional languages yielding better quality, though process factors dominate. Paper B reproduces the study and finds that only four languages show a statistically significant association with defects and the effect sizes are exceedingly small, failing to replicate the broader effect reported by Paper A."
+}

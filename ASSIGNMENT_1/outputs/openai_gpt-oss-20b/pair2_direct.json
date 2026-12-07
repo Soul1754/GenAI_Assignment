@@ -1,0 +1,8 @@
+{
+  "pair_id": "Gaikwad-pair2",
+  "strategy": "direct",
+  "model": "openai/gpt-oss-20b",
+  "conflicting_claim": "Deep learning-based vulnerability detection systems are effective in real-world scenarios.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A presents VulDeePecker, a deep‑learning system that reportedly achieves far fewer false negatives than other methods and discovers vulnerabilities that other tools miss on three software products. Paper B, however, evaluates state‑of‑the‑art DL approaches on realistic data and finds their performance drops by more than 50 %, attributing the failure to data duplication and simplistic token‑based models. The two studies therefore report opposite outcomes for the effectiveness of DL‑based vulnerability detection in real‑world settings."
+}

@@ -1,0 +1,8 @@
+{
+  "pair_id": "Gaikwad-pair2",
+  "strategy": "evidence_comparison",
+  "model": "openai/gpt-oss-20b",
+  "conflicting_claim": "DL-based vulnerability detection systems can achieve significantly lower false negative rates than other approaches.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A reports that its deep‑learning system VulDeePecker achieves much fewer false negatives (with reasonable false positives) than other methods and detects four vulnerabilities in Xen, Seamonkey, and Libav that other tools miss. Paper B evaluates state‑of‑the‑art DL techniques in a real‑world setting and finds their performance drops by more than 50 %, indicating that the earlier claim does not hold under realistic conditions. B’s improved approach yields up to a 33.57 % boost in precision and a 128.38 % boost in recall over the best published model."
+}
