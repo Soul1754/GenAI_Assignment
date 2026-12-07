@@ -1,0 +1,21 @@
+{
+  "pair_id": "Gaikwad-pair1",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "A Large Scale Study of Programming Languages and Code Quality in Github",
+    "authors": "Baishakhi Ray, Daryl Posnett, Vladimir Filkov, Premkumar Devanbu",
+    "year": 2014,
+    "doi_or_url": "https://doi.org/10.1145/2635868.2635922"
+  },
+  "paper_b": {
+    "title": "On the Impact of Programming Languages on Code Quality: A Reproduction Study",
+    "authors": "Emery D. Berger, Celeste Hollenbeck, Petr Maj, Olga Vitek, Jan Vitek",
+    "year": 2019,
+    "doi_or_url": "https://arxiv.org/abs/1901.10220"
+  },
+  "conflicting_claim": "Programming language design features (such as static typing, strong typing, and functional paradigms) have a statistically significant and meaningful relationship with software defect proneness.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Section 3, Table 6 and Result 1-2: A Negative Binomial Regression model across 729 GitHub projects reports statistically significant associations between 11 programming languages and defective commit counts (p < 0.05 to p < 0.001), indicating that functional and statically typed languages correlate with lower defect proneness.",
+  "evidence_b": "Section 4, Table 6 and Sections 4.1-4.4: Reanalysis correcting for commit-labeling false positives (36% FP rate), project duplication (e.g. 18 Bitcoin forks), misclassified TypeScript files, and multiple hypothesis testing reduces significant languages from 11 down to 4, with model-based prediction intervals showing negligible practical effect size.",
+  "explanation": "Ray et al. conclude that programming language choice has a modest but statistically significant effect on code quality, with functional, static, and strongly typed languages outperforming procedural, dynamic, and weakly typed languages. Berger et al. attempt to reproduce and reanalyze the study, demonstrating that data acquisition errors (including translation XML files misidentified as TypeScript, duplicate projects, and missing file extensions), a 36% false positive rate in keyword-based bug labeling, and lack of corrections for multiple hypothesis testing undermine the original conclusions. After correcting for these flaws, only four languages show any statistical association, and their practical effect size is exceedingly small."
+}

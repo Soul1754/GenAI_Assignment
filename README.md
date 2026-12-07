@@ -4,7 +4,7 @@ This experiment compares the two strategies in the Assignment 1 report. The dire
 
 ## Run the experiment
 
-These steps use Terminal on macOS or Linux. You need Python 3, a Groq API key, and the assignment’s `data/` folder. The runner uses the Python standard library.
+These steps use Terminal on macOS or Linux. You need Python 3 and a Groq API key. The runner uses the Python standard library.
 
 ### 1. Open the project
 
@@ -21,17 +21,9 @@ Check that Python can start the runner:
 python3 run.py --help
 ```
 
-### 2. Add the three paper pairs
+The [data/](data/) folder includes all three paper pairs. Each pair contains two abstracts and a gold label with the paper references. The runner reads the pair ID from the gold file and uses the two abstracts as evidence.
 
-The input files are supplied separately from the GitHub code. If your project already contains `data/pair1/`, `data/pair2/`, and `data/pair3/`, continue to step 3. Otherwise, copy the supplied `data` folder next to `run.py`. For example, if you placed it in Downloads:
-
-```sh
-cp -R "$HOME/Downloads/data" ./data
-```
-
-Each pair directory needs `abstract_a.txt`, `abstract_b.txt`, and `gold.json`. The runner reads the pair ID from the JSON and sends the two abstracts to the model.
-
-### 3. Set your Groq API key
+### 2. Set your Groq API key
 
 Create a key in the [Groq Console](https://console.groq.com/keys). In the project directory, open or create `.env`:
 
@@ -53,7 +45,7 @@ set -a
 set +a
 ```
 
-### 4. Run both prompts and inspect the output
+### 3. Run both prompts and inspect the output
 
 ```sh
 python3 run.py --output reproduced.json --outputs-dir reproduced/outputs

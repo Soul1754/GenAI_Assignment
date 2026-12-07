@@ -1,0 +1,21 @@
+{
+  "pair_id": "Gaikwad-pair2",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "VulDeePecker: A Deep Learning-Based System for Vulnerability Detection",
+    "authors": "Zhen Li, Deqing Zou, Shouhuai Xu, Xinyu Ou, Hai Jin, Sujuan Wang, Zhijun Deng, Yuyi Zhong",
+    "year": 2018,
+    "doi_or_url": "https://doi.org/10.14722/ndss.2018.23158"
+  },
+  "paper_b": {
+    "title": "Deep Learning based Vulnerability Detection: Are We There Yet?",
+    "authors": "Saikat Chakraborty, Rahul Krishna, Yangruibo Ding, Baishakhi Ray",
+    "year": 2020,
+    "doi_or_url": "https://doi.org/10.48550/arXiv.2009.07235"
+  },
+  "conflicting_claim": "Deep learning models trained on code slices and token sequences can effectively and reliably detect software vulnerabilities with high precision and low false negative rates.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Section IV-D, Table II and Table V: VulDeePecker achieves an F1-score of 85.4% (precision 86.9%, TPR 83.9%) on the hybrid dataset (HY-ALL) and outperforms traditional static tools (Checkmarx, Flawfinder) and code clone detectors, detecting 4 previously unlisted vulnerabilities in production software.",
+  "evidence_b": "Section 6.1, Table 3b-c and Section 6.2, Table 4: When evaluated in realistic software environments (Chromium, Debian, FFmpeg+Qemu), VulDeePecker's precision drops from 86.9% to 11.12% (F1 of 12.18%) for pre-trained models and 17.68% upon retraining. 67.33% of the NVD+SARD dataset was found to consist of duplicate samples, and explainability audits reveal the model learns irrelevant artifacts rather than vulnerability semantics.",
+  "explanation": "Li et al. demonstrate that their BLSTM-based model, VulDeePecker, achieves high precision and recall by classifying code gadgets extracted from program slices. However, Chakraborty et al. re-evaluate VulDeePecker in realistic deployment scenarios and show that its performance collapses by over 50-70%. They identify critical methodological flaws in the original evaluation: extreme dataset duplication (67.33%), synthetic class balance that does not reflect real-world base rates, and token-level abstractions that cause the model to fit to dataset artifacts rather than actual vulnerability causes."
+}

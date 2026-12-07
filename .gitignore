@@ -4,7 +4,6 @@ __pycache__/
 .env
 .env.*
 
-/data/
 /results.json
 /previous-runs/
 /Assignment_1_Report.docx

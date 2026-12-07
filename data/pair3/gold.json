@@ -1,0 +1,21 @@
+{
+  "pair_id": "Gaikwad-pair3",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Emergent Abilities of Large Language Models",
+    "authors": "Jason Wei, Yi Tay, Rishi Bommasani, Colin Raffel, Barret Zoph, Sebastian Borgeaud, Dani Yogatama, Maarten Bosma, Denny Zhou, Donald Metzler, Ed H. Chi, Tatsunori Hashimoto, Oriol Vinyals, Percy Liang, Jeff Dean, William Fedus",
+    "year": 2022,
+    "doi_or_url": "https://doi.org/10.48550/arXiv.2206.07682"
+  },
+  "paper_b": {
+    "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+    "authors": "Rylan Schaeffer, Brando Miranda, Sanmi Koyejo",
+    "year": 2023,
+    "doi_or_url": "https://doi.org/10.48550/arXiv.2304.15004"
+  },
+  "conflicting_claim": "Large language models exhibit emergent abilities that appear sharply and unpredictably at scale and cannot be predicted by extrapolating performance from smaller models.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 2, Figure 2, and Table 1: Scaling curves across multiple benchmarks (BIG-Bench, MMLU, TruthfulQA) demonstrate that model performance remains near random until reaching a critical computational scale (e.g. 10^22 to 10^24 FLOPs), after which performance increases sharply to well-above random.",
+  "evidence_b": "Section 2-4, Figures 2-6: Over 92% of claimed emergent abilities on BIG-Bench occur only under nonlinear (Exact String Match) or discontinuous (Multiple Choice Grade) metrics. When evaluated using linear or continuous metrics (Token Edit Distance, Brier Score) or higher statistical resolution, performance improvements scale smoothly and predictably with model size.",
+  "explanation": "Wei et al. define emergent abilities as qualitative capabilities that are absent in small models but present in larger models, arguing that scaling induces unpredictable phase transitions across numerous downstream tasks and augmented prompting strategies. Schaeffer et al. challenge this conclusion by providing a mathematical model and empirical proof that emergent abilities are an artifact of metric selection: nonlinear or discontinuous metrics distort smooth, continuous power-law improvements in per-token error rates into sharp leaps. When replaced with continuous or linear metrics, the alleged emergent transitions evaporate."
+}
